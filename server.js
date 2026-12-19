@@ -40,6 +40,7 @@ function publicState(s) {
     code: s.code,
     question: s.question,
     live: s.live,
+    settings: s.settings,
     answers: s.answers.map(a => ({
       id: a.id, text: a.text, status: a.status, source: a.source
     }))
@@ -56,7 +57,7 @@ app.post("/api/sessions", (_req, res) => {
   while (sessions.has(code)) code = makeCode();
   const session = {
     code, question: "Чого сьогодні не можна робити на корпоративі?",
-    live: true, answers: [], nextId: 1, hostToken: makeCode() + makeCode()
+    live: true, settings: { fillersEnabled: true, fillerCount: 3, fillerInterval: 12, fillerDuration: 10 }, answers: [], nextId: 1, hostToken: makeCode() + makeCode()
   };
   sessions.set(code, session);
   res.json({ code, hostToken: session.hostToken });
@@ -102,6 +103,18 @@ app.put("/api/sessions/:code/question", hostOnly, (req, res) => {
   res.json({ ok: true });
 });
 
+app.put("/api/sessions/:code/settings", hostOnly, (req, res) => {
+  const count = Number(req.body.fillerCount);
+  const interval = Number(req.body.fillerInterval);
+  const duration = Number(req.body.fillerDuration);
+  if (!Number.isInteger(count) || count < 0 || count > 10) return res.status(400).json({ error: "Кількість жартів має бути від 0 до 10" });
+  if (!Number.isInteger(interval) || interval < 5 || interval > 180) return res.status(400).json({ error: "Інтервал має бути від 5 до 180 секунд" });
+  if (!Number.isInteger(duration) || duration < 2 || duration > interval) return res.status(400).json({ error: "Тривалість має бути від 2 секунд і не більшою за інтервал" });
+  req.session.settings = { fillersEnabled: req.body.fillersEnabled !== false, fillerCount: count, fillerInterval: interval, fillerDuration: duration };
+  broadcast(req.session);
+  res.json({ ok: true, settings: req.session.settings });
+});
+
 app.put("/api/sessions/:code/live", hostOnly, (req, res) => {
   req.session.live = Boolean(req.body.live);
   broadcast(req.session);
@@ -145,8 +158,8 @@ app.post("/api/sessions/:code/ai", hostOnly, async (req, res) => {
       temperature: 0.95,
       response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: "Ты автор коротких остроумных фраз для развлекательной игры на корпоративе. Пиши по-русски, без травли, угроз, дискриминации, сексуальных домогательств и персональных данных. Верни JSON вида {\"ideas\":[\"...\"]}. Только фразы, пригодные для показа на проекторе." },
-        { role: "user", content: `Вопрос: ${s.question}\nСтиль: ${tone}\nКоличество: ${count}. Создай оригинальные короткие варианты.` }
+        { role: "system", content: "Ти автор коротких дотепних фраз для розважальної гри на корпоративі. Пиши українською, без цькування, погроз, дискримінації, сексуальних домагань і персональних даних. Поверни JSON виду {\"ideas\":[\"...\"]}. Лише короткі фрази, придатні для показу на екрані." },
+        { role: "user", content: `Запитання: ${s.question}\nСтиль: ${tone}\nКількість: ${count}. Створи оригінальні короткі варіанти українською мовою.` }
       ]
     });
     const parsed = JSON.parse(completion.choices[0].message.content || "{}");
