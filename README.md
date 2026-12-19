@@ -50,3 +50,7 @@ The ZIP includes `.env.example` with an empty `OPENAI_API_KEY` placeholder. This
 ## Random filler phrases
 
 The TV screen includes a built-in library of 100 prewritten corporate-humor phrases. It randomly displays up to 10 items at a time, mixing in approved guest answers only. The visible mix refreshes every 12 seconds. Pending or hidden guest submissions are never displayed.
+
+
+## WORD PARTY V5 — компактний екран
+На телевізорі одночасно показуються три випадкові заготовлені жарти та до семи випадково обраних схвалених відповідей гостей. Коли відповідей більше, склад гостьових фраз змінюється під час ротації. Усі фрази розташовуються навколо центральної зони QR-коду. Заготовлені жарти продовжують обиратися з бібліотеки зі 100 варіантів.

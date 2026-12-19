@@ -24,15 +24,18 @@ loadQr();
 
 socket.emit("join-session", code);
 socket.on("join-error", message => { document.getElementById("question").textContent = message; });
-const placements = [[4,24],[38,22],[75,24],[3,43],[77,43],[4,70],[76,70],[23,83],[55,83],[1,55],[83,55],[29,14],[64,14],[17,76],[68,77],[43,89]];
+// Компактне розташування: три жарти + до семи відповідей гостей.
+// Центральну зону залишаємо вільною для великого QR-коду.
+const placements = [[3,29],[74,29],[3,47],[74,47],[3,66],[74,66],[24,82],[52,82],[24,18],[52,18]];
 let latestState=null, refreshTimer=null, lastBatchKey="";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeBatch(){
  if(!latestState||!latestState.live)return [];
- const guest=latestState.answers.filter(a=>a.status==="approved").map(a=>({text:a.text,kind:"guest"}));
- const filler=(window.WORD_PARTY_FILLERS||[]).map(text=>({text,kind:"filler"}));
- return shuffle([...guest,...filler]).slice(0,10);
+ const guest=shuffle(latestState.answers.filter(a=>a.status==="approved")).slice(0,7).map(a=>({text:a.text,kind:"guest"}));
+ const fillers=shuffle(window.WORD_PARTY_FILLERS||[]).slice(0,3).map(text=>({text,kind:"filler"}));
+ // Усі три заготовлені жарти гарантовано присутні; відповіді гостей додаються до них.
+ return shuffle([...fillers,...guest]);
 }
 function renderBatch(){
  const cloud=document.getElementById("cloud");
@@ -42,9 +45,10 @@ function renderBatch(){
  lastBatchKey=batchKey;
  if(!batch.length){cloud.innerHTML='<span class="tv-wait">Очікуємо на перші відповіді…</span>';return}
  cloud.innerHTML=batch.map((item,i)=>{
-  const p=placements[i%placements.length],font=item.kind==="guest"?Math.max(27,Math.min(58,29+Math.round(item.text.length*.42))):Math.max(23,Math.min(48,25+Math.round(item.text.length*.32)));
-  const rotation=((i%5)-2)*2,width=item.text.length>48?23:27,klass=item.kind==="guest"?"audience":"filler";
-  return `<div class="tv-word w${i%5} ${klass}" style="left:${p[0]}%;top:${p[1]}%;font-size:clamp(23px,${Math.min(3.6,font/16)}vw,${font}px);width:${width}vw;--rot:${rotation}deg;animation-delay:${(i%10)*65}ms">${esc(item.text)}</div>`;
+  const p=placements[i%placements.length];
+  const font=item.kind==="guest"?Math.max(25,Math.min(39,30+Math.round(item.text.length*.16))):Math.max(22,Math.min(32,26+Math.round(item.text.length*.10)));
+  const klass=item.kind==="guest"?"audience":"filler",width=22;
+  return `<div class="tv-word w${i%5} ${klass}" style="left:${p[0]}%;top:${p[1]}%;font-size:clamp(20px,${Math.min(2.5,font/16)}vw,${font}px);width:${width}vw;--rot:0deg;animation-delay:${(i%10)*65}ms">${esc(item.text)}</div>`;
  }).join("");
 }
 function startRotation(){if(refreshTimer)clearInterval(refreshTimer);renderBatch();refreshTimer=setInterval(renderBatch,12000)}
