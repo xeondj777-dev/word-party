@@ -1,19 +1,24 @@
 <!doctype html>
-<html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD PARTY — экран</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>WORD PARTY — екран</title><link rel="stylesheet" href="/style.css?v=uk4">
+</head>
 <body class="tv-body">
 <main class="tv-stage">
-  <div class="tv-topline"><span class="tv-live" id="live">● LIVE</span><span class="tv-brand">WORD PARTY</span></div>
-  <div class="tv-question" id="question">Подключение…</div>
-  <div class="tv-cloud" id="cloud"><span class="tv-wait">Ждём первые ответы…</span></div>
-  <section class="tv-qr" aria-label="QR-код для участия">
-    <div class="tv-qr-title">СКАНИРУЙ И УЧАСТВУЙ</div>
-    <img id="tvqr" alt="QR-код для отправки ответа">
+  <div class="tv-topline"><span class="tv-live" id="live">● НАЖИВО</span><span class="tv-brand">WORD PARTY</span></div>
+  <div class="tv-question" id="question">Підключення…</div>
+  <div class="tv-cloud" id="cloud"><span class="tv-wait">Очікуємо на ваші відповіді…</span></div>
+  <section class="tv-qr" id="tvqrbox" aria-label="QR-код для участі">
+    <div class="tv-qr-title">СКАНУЙ ТА БЕРИ УЧАСТЬ</div>
+    <img id="tvqr" alt="QR-код для надсилання відповіді">
     <div class="tv-qr-sub">НАВЕДИ КАМЕРУ ТЕЛЕФОНА</div>
     <div class="tv-qr-code" id="sessioncode"></div>
+    <div class="tv-qr-error" id="qrerror" hidden>QR-код завантажується…</div>
   </section>
-  <div class="tv-footer"><span>ТВОЙ ОТВЕТ МОЖЕТ ПОПАСТЬ НА ЭКРАН</span><span id="count">0 ОТВЕТОВ</span></div>
+  <div class="tv-footer"><span>ТВОЯ ВІДПОВІДЬ МОЖЕ З'ЯВИТИСЯ НА ЕКРАНІ</span><span id="count">0 ВІДПОВІДЕЙ</span></div>
 </main>
-<script src="/socket.io/socket.io.js"></script><script src="/fillers.js"></script><script src="/screen.js"></script>
+<script src="/socket.io/socket.io.js"></script><script src="/fillers.js?v=uk4"></script><script src="/screen.js?v=uk4"></script>
 </body></html>

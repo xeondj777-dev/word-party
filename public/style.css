@@ -20,3 +20,6 @@
 @media(max-aspect-ratio:4/3){.tv-question{top:9vh;left:5vw;right:5vw;font-size:clamp(24px,4vw,42px)}.tv-qr{top:54%;width:clamp(205px,34vw,310px)}.tv-word{max-width:30vw;font-size:clamp(18px,3vw,32px)!important}.tv-word:nth-child(n+9){display:none}.tv-footer{font-size:11px}}
 
 .tv-word.filler{opacity:.94;text-shadow:0 3px 15px #000d,0 0 22px #0009}.tv-word.audience{opacity:1;text-shadow:0 4px 20px #000,0 0 26px #ffffff55}
+
+.tv-qr-error{margin-top:8px;color:#9b1c1c;font-size:clamp(11px,.85vw,15px);font-weight:700}
+.tv-qr img{min-height:150px}
