@@ -1,1 +1,19 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WORD PARTY — экран</title><link rel="stylesheet" href="/style.css"></head><body><main><div class="center"><span id="live" class="tag ok">LIVE</span><h1 class="big" style="margin:18px">WORD PARTY</h1><h2 id="question">Подключение…</h2></div><div class="cloud" id="cloud"><span class="muted">Ожидаем ответы…</span></div><p class="center hint">WORD PARTY · <span id="count">0</span> одобренных ответов</p></main><script src="/socket.io/socket.io.js"></script><script src="/screen.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORD PARTY — экран</title><link rel="stylesheet" href="/style.css"></head>
+<body class="tv-body">
+<main class="tv-stage">
+  <div class="tv-topline"><span class="tv-live" id="live">● LIVE</span><span class="tv-brand">WORD PARTY</span></div>
+  <div class="tv-question" id="question">Подключение…</div>
+  <div class="tv-cloud" id="cloud"><span class="tv-wait">Ждём первые ответы…</span></div>
+  <section class="tv-qr" aria-label="QR-код для участия">
+    <div class="tv-qr-title">СКАНИРУЙ И УЧАСТВУЙ</div>
+    <img id="tvqr" alt="QR-код для отправки ответа">
+    <div class="tv-qr-sub">НАВЕДИ КАМЕРУ ТЕЛЕФОНА</div>
+    <div class="tv-qr-code" id="sessioncode"></div>
+  </section>
+  <div class="tv-footer"><span>ТВОЙ ОТВЕТ МОЖЕТ ПОПАСТЬ НА ЭКРАН</span><span id="count">0 ОТВЕТОВ</span></div>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/fillers.js"></script><script src="/screen.js"></script>
+</body></html>

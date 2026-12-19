@@ -5,6 +5,7 @@ const http = require("http");
 const path = require("path");
 const { Server } = require("socket.io");
 const OpenAI = require("openai");
+const QRCode = require("qrcode");
 
 const app = express();
 const server = http.createServer(app);
@@ -61,6 +62,22 @@ function hostOnly(req, res, next) {
   req.session = s;
   next();
 }
+
+
+app.get("/api/sessions/:code/qr", async (req, res) => {
+  const s = getSession(req.params.code);
+  if (!s) return res.status(404).json({ error: "Мероприятие не найдено" });
+  try {
+    const joinUrl = `${req.protocol}://${req.get("host")}/join?code=${encodeURIComponent(s.code)}`;
+    const dataUrl = await QRCode.toDataURL(joinUrl, {
+      errorCorrectionLevel: "H", margin: 2, width: 560,
+      color: { dark: "#111827", light: "#FFFFFF" }
+    });
+    res.json({ dataUrl, joinUrl });
+  } catch (err) {
+    res.status(500).json({ error: "Не удалось создать QR-код" });
+  }
+});
 
 app.get("/api/sessions/:code", (req, res) => {
   const s = getSession(req.params.code);
