@@ -67,3 +67,10 @@ The TV screen includes a built-in library of 100 prewritten corporate-humor phra
 
 ## WORD PARTY V7 — новорічна ялинка
 Екран телевізора оформлений як стилізована святкова ялинка. Заготовлені жарти й схвалені відповіді гостей показуються як об'ємні ялинкові кульки з текстом усередині. Розмір кульки та шрифт адаптуються до довжини фрази. На широкому екрані може відображатися до 20 фраз одночасно; QR-код залишається в центрі.
+
+
+## WORD PARTY V8 — Christmas background and symmetric ornaments
+- Added a festive photographic background image to the TV screen.
+- Word ornaments are true circles; diameter grows with text length.
+- Up to 20 fixed mirrored positions are arranged around the central QR area to avoid overlap.
+- QR card remains above the ornaments.

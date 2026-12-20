@@ -23,11 +23,13 @@ loadQr();
 socket.emit("join-session", code);
 socket.on("join-error", message => { document.getElementById("question").textContent = message; });
 
+// 20 fixed, mirrored slots. The central QR zone is intentionally kept empty.
 const placements = [
- [7,23],[24,21],[43,22],[62,21],[80,23],
- [8,39],[8,58],[8,76],[92,39],[92,58],[92,76],
- [18,86],[36,87],[54,87],[72,86],
- [16,39],[84,39],[16,66],[84,66],[50,79]
+ [8,19],[22,19],[78,19],[92,19],
+ [8,40],[22,40],[78,40],[92,40],
+ [8,61],[22,61],[78,61],[92,61],
+ [8,82],[22,82],[78,82],[92,82],
+ [38,10],[62,10],[38,92],[62,92]
 ];
 let latestState=null, rotationTimer=null, hideTimer=null, fillersVisible=true, settingsKey="";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -43,9 +45,10 @@ function makeBatch(){
 }
 function ornamentMetrics(text){
  const len=Array.from(text).length;
- const width=Math.max(150,Math.min(260,142+len*2.05));
- const font=Math.max(16,Math.min(25,25-len*.105));
- return {width:Math.round(width),font:font.toFixed(1)};
+ // True circles: only the diameter changes; width and height always match.
+ const diameter=Math.max(132,Math.min(190,116+len*1.25));
+ const font=Math.max(14,Math.min(21,21-len*.075));
+ return {diameter:Math.round(diameter),font:font.toFixed(1)};
 }
 function renderBatch(){
  const cloud=document.getElementById("cloud");
@@ -55,7 +58,7 @@ function renderBatch(){
  cloud.innerHTML=batch.map((item,i)=>{
   const p=placements[i%placements.length],m=ornamentMetrics(item.text);
   const klass=item.kind==="guest"?"audience":"filler";
-  return `<div class="tv-ornament ${klass} o${i%6}" style="left:${p[0]}%;top:${p[1]}%;--orn-width:${m.width}px;--orn-font:${m.font}px;--delay:${(i%20)*45}ms"><span class="ornament-cap"></span><span class="ornament-text">${esc(item.text)}</span></div>`;
+  return `<div class="tv-ornament ${klass} o${i%6}" style="left:${p[0]}%;top:${p[1]}%;--orn-diameter:${m.diameter}px;--orn-font:${m.font}px;--delay:${(i%20)*45}ms"><span class="ornament-cap"></span><span class="ornament-text">${esc(item.text)}</span></div>`;
  }).join("");
 }
 function scheduleRotation(){
