@@ -86,3 +86,6 @@ The TV screen includes a built-in library of 100 prewritten corporate-humor phra
 
 ## WORD PARTY V11 — виправлення ТВ-екрана
 Виправлено помилку JavaScript, яка зупиняла рендеринг кульок через відсутній лічильник відповідей у розмітці. Нижній рядок збільшено; номер телефону прибрано. Контакт: «Ведуча ваших подій · Марія Єлфімова · Instagram: @elfimova7».
+
+
+WORD PARTY V13: на сторінці учасника додано клікабельне запрошення підписатися на Instagram ведучої (@elfimova7).
