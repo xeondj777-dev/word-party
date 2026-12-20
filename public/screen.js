@@ -79,7 +79,7 @@ function scheduleRotation(){
 socket.on("state",s=>{
  latestState=s;document.getElementById("question").textContent=s.question;
  const live=document.getElementById("live");live.textContent=s.live?"● НАЖИВО":"Ⅱ ПАУЗА";live.style.color=s.live?"#7df0bd":"#ffd477";
- const approved=s.answers.filter(a=>a.status==="approved");document.getElementById("count").textContent=approved.length+" ВІДПОВІДЕЙ ГОСТЕЙ";
+ const approved=s.answers.filter(a=>a.status==="approved");const countEl=document.getElementById("count");if(countEl)countEl.textContent=approved.length+" ВІДПОВІДЕЙ ГОСТЕЙ";
  const st=currentSettings(),key=JSON.stringify(st);
  if(key!==settingsKey){settingsKey=key;scheduleRotation();}else{renderBatch();}
 });

@@ -97,3 +97,12 @@
 @media(max-width:900px){
  .tv-footer-contact{white-space:normal;font-size:clamp(11px,1.8vw,15px)!important;left:2vw!important;right:2vw!important}
 }
+
+
+/* WORD PARTY V11 — corrected guest ornaments and clean host contact footer */
+.tv-footer-contact{
+  font-size:clamp(15px,1.25vw,23px)!important;
+  font-weight:800!important;
+  padding:6px 16px;
+  bottom:1.15vh!important;
+}
