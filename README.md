@@ -74,3 +74,11 @@ The TV screen includes a built-in library of 100 prewritten corporate-humor phra
 - Word ornaments are true circles; diameter grows with text length.
 - Up to 20 fixed mirrored positions are arranged around the central QR area to avoid overlap.
 - QR card remains above the ornaments.
+
+
+## WORD PARTY V9 — підпис ведучої
+На телевізійному екрані замість назви конкурсу показується стриманий підпис ведучої: Марія Єльфімова, «Ведуча ваших подій», Instagram @elfimova7 та телефон +380 (98) 870 25 48. Контакти є звичайним текстом, не клікабельні й призначені для читання на фото екрана.
+
+
+## WORD PARTY V10 — нижній рядок контактів
+Контакти ведучої зібрані в один ненав'язливий рядок уздовж нижнього краю екрана. Верхній рекламний блок прибрано.

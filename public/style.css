@@ -64,3 +64,36 @@
 .tv-qr{z-index:8!important;left:50%;top:53%;width:clamp(185px,17vw,300px)!important}
 .tv-cloud{z-index:4}
 @media(max-aspect-ratio:4/3){.tv-ornament{width:min(var(--orn-diameter),17vw)!important;height:min(var(--orn-diameter),17vw)!important}.tv-qr{top:53%;width:clamp(150px,23vw,230px)!important}.ornament-text{font-size:clamp(12px,1.5vw,17px)!important}}
+
+
+/* WORD PARTY V9 — subtle host signature for photos of the TV screen */
+.tv-topline{align-items:flex-start}
+.tv-brand-block{display:flex;flex-direction:column;align-items:flex-end;gap:.12em;text-align:right;max-width:48vw}
+.tv-brand{font-size:clamp(19px,2vw,34px);letter-spacing:.035em;line-height:1.05}
+.tv-brand-sub{font-size:clamp(12px,1.05vw,18px);font-weight:750;letter-spacing:.025em;color:#f7e7c8}
+.tv-footer{align-items:flex-end;gap:2vw;letter-spacing:normal;font-size:clamp(11px,.9vw,16px)}
+.tv-contact{display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.25;letter-spacing:.025em;text-shadow:0 2px 9px #000,0 0 18px #000}
+.tv-contact-name{font-size:clamp(12px,1vw,17px);font-weight:850;color:#fff4dc}
+.tv-contact-details{font-size:clamp(12px,.95vw,16px);font-weight:800;color:#fff}
+.contact-separator{padding:0 .45em;color:#f2d38c}
+#count{white-space:nowrap;text-align:right}
+@media(max-aspect-ratio:4/3){.tv-brand{font-size:clamp(16px,2.3vw,25px)}.tv-brand-sub{font-size:clamp(11px,1.5vw,16px)}.tv-contact-details{font-size:clamp(10px,1.25vw,14px)}.tv-footer{bottom:1.5vh}}
+
+
+/* WORD PARTY V10 — one quiet, readable contact line along the bottom */
+.tv-topline .tv-live{margin-right:auto}
+.tv-footer-contact{
+  left:2.5vw!important;right:2.5vw!important;bottom:1.25vh!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  text-align:center!important;white-space:nowrap;
+  font-size:clamp(13px,1.05vw,20px)!important;
+  line-height:1.2;letter-spacing:.015em!important;font-weight:750!important;
+  color:#fff8e9!important;text-shadow:0 2px 8px #000,0 0 16px #000!important;
+  padding:5px 12px;border-radius:999px;background:rgba(3,18,12,.34);
+  backdrop-filter:blur(3px);
+}
+.tv-footer-contact span{display:block}
+.tv-brand-block{display:none!important}
+@media(max-width:900px){
+ .tv-footer-contact{white-space:normal;font-size:clamp(11px,1.8vw,15px)!important;left:2vw!important;right:2vw!important}
+}
