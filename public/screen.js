@@ -45,9 +45,10 @@ function makeBatch(){
 }
 function ornamentMetrics(text){
  const len=Array.from(text).length;
- // True circles: only the diameter changes; width and height always match.
- const diameter=Math.max(132,Math.min(190,116+len*1.25));
- const font=Math.max(14,Math.min(21,21-len*.075));
+ // Responsive sizing: large on 4K, but constrained on 1080p to preserve spacing.
+ const base=Math.min(300,Math.max(190,window.innerWidth*.095));
+ const diameter=Math.min(320,base+Math.min(28,Math.max(0,len-18)*1.15));
+ const font=Math.max(22,Math.min(38,base*.125+8-len*.12));
  return {diameter:Math.round(diameter),font:font.toFixed(1)};
 }
 function renderBatch(){
@@ -58,7 +59,7 @@ function renderBatch(){
  cloud.innerHTML=batch.map((item,i)=>{
   const p=placements[i%placements.length],m=ornamentMetrics(item.text);
   const klass=item.kind==="guest"?"audience":"filler";
-  return `<div class="tv-ornament ${klass} o${i%6}" style="left:${p[0]}%;top:${p[1]}%;--orn-diameter:${m.diameter}px;--orn-font:${m.font}px;--delay:${(i%20)*45}ms"><span class="ornament-cap"></span><span class="ornament-text">${esc(item.text)}</span></div>`;
+  return `<div class="tv-ornament ${klass} o${i%6}" style="left:${p[0]}%;top:${p[1]}%;--orn-diameter:${m.diameter}px;--orn-font:${m.font}px;--pulse-delay:${(i%20)*0.62}s"><span class="ornament-cap"></span><span class="ornament-text">${esc(item.text)}</span></div>`;
  }).join("");
 }
 function scheduleRotation(){

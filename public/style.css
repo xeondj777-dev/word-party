@@ -115,3 +115,33 @@
 .guest-instagram a{display:inline-block;margin-top:5px;padding:8px 16px;border-radius:999px;background:linear-gradient(110deg,#8b5cf6,#e34d86);color:#fff;font-weight:850;text-decoration:none;box-shadow:0 5px 18px #0004}
 .guest-instagram a:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .guest-instagram a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+
+/* WORD PARTY V15 — large, gently floating and sequentially pulsing TV bubbles */
+.tv-cloud{z-index:4;overflow:hidden}
+.tv-ornament{
+  box-sizing:border-box;width:var(--orn-diameter)!important;height:var(--orn-diameter)!important;
+  min-height:0!important;padding:clamp(14px,1.05vw,24px)!important;border-radius:50%!important;
+  display:flex;align-items:center;justify-content:center;overflow:visible;
+  transform:translate(-50%,-50%);
+  animation:ornamentFloatPulse 8.5s ease-in-out infinite;
+  animation-delay:calc(var(--pulse-delay,0s) * -1);will-change:transform;
+}
+.tv-ornament .ornament-text{
+  font-size:var(--orn-font)!important;line-height:1.12;max-height:76%;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;
+  overflow-wrap:anywhere;text-align:center;padding:0 3px;
+}
+@keyframes ornamentFloatPulse{
+  0%,100%{transform:translate(-50%,-50%) translate3d(0,0,0) scale(.94)}
+  25%{transform:translate(-50%,-50%) translate3d(0,-7px,0) scale(1.015)}
+  50%{transform:translate(-50%,-50%) translate3d(0,-11px,0) scale(1.12)}
+  75%{transform:translate(-50%,-50%) translate3d(0,-5px,0) scale(1.015)}
+}
+@media(max-aspect-ratio:4/3){
+  .tv-ornament{padding:10px!important}
+  .tv-ornament .ornament-text{font-size:clamp(18px,1.9vw,27px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .tv-ornament{animation:none!important;transform:translate(-50%,-50%) scale(1)!important}
+}

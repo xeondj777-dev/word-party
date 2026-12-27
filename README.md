@@ -89,3 +89,4 @@ The TV screen includes a built-in library of 100 prewritten corporate-humor phra
 
 
 WORD PARTY V13: на сторінці учасника додано клікабельне запрошення підписатися на Instagram ведучої (@elfimova7).
+\n\n## WORD PARTY V15 — TV floating bubbles\n- Larger responsive answer bubbles for TV screens, including 4K layouts.\n- Bubbles gently float and sequentially grow/shrink with staggered timing.\n- Existing separated positions around the central QR area are preserved to reduce overlap.\n- Reduced-motion accessibility preference disables the animation.\n
